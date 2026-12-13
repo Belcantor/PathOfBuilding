@@ -136,7 +136,9 @@ ffi.cdef[[
 ]]
 local u32 = ffi.load('user32')
 local k32 = ffi.load('kernel32')
+-- The PoE2 build of PoB opens with the title 'Path of Building (PoE2)'.
 local hwnd = u32.FindWindowA(nil, 'Path of Building')
+if hwnd == nil then hwnd = u32.FindWindowA(nil, 'Path of Building (PoE2)') end
 if hwnd == nil then return end
 -- sentinel_path is passed in as the first subscript argument (...)
 local sentinel = ...
